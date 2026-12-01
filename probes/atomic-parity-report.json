@@ -1,0 +1,293 @@
+{
+ "cases": 16,
+ "rows": [
+  {
+   "case": "float_zero",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":0.0}",
+   "py_new_ok": true,
+   "py_new_written_canon": "{\"case\":\"float_zero\",\"v\":{\"$float\":\"0.0\"}}",
+   "rust_raw": {
+    "error": "canonical: floats are not permitted in PL records",
+    "name": "float_zero.json",
+    "ok": false
+   },
+   "rust_on_written": {
+    "canon": "{\"case\":\"float_zero\",\"v\":{\"$float\":\"0.0\"}}",
+    "name": "float_zero.written.json",
+    "ok": true
+   },
+   "parity": "MATCH"
+  },
+  {
+   "case": "float_frac",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":0.9}",
+   "py_new_ok": true,
+   "py_new_written_canon": "{\"case\":\"float_frac\",\"v\":{\"$float\":\"0.9\"}}",
+   "rust_raw": {
+    "error": "canonical: floats are not permitted in PL records",
+    "name": "float_frac.json",
+    "ok": false
+   },
+   "rust_on_written": {
+    "canon": "{\"case\":\"float_frac\",\"v\":{\"$float\":\"0.9\"}}",
+    "name": "float_frac.written.json",
+    "ok": true
+   },
+   "parity": "MATCH"
+  },
+  {
+   "case": "float_neg",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":-2.25}",
+   "py_new_ok": true,
+   "py_new_written_canon": "{\"case\":\"float_neg\",\"v\":{\"$float\":\"-2.25\"}}",
+   "rust_raw": {
+    "error": "canonical: floats are not permitted in PL records",
+    "name": "float_neg.json",
+    "ok": false
+   },
+   "rust_on_written": {
+    "canon": "{\"case\":\"float_neg\",\"v\":{\"$float\":\"-2.25\"}}",
+    "name": "float_neg.written.json",
+    "ok": true
+   },
+   "parity": "MATCH"
+  },
+  {
+   "case": "float_big",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":1e+300}",
+   "py_new_ok": true,
+   "py_new_written_canon": "{\"case\":\"float_big\",\"v\":{\"$float\":\"1e+300\"}}",
+   "rust_raw": {
+    "error": "canonical: floats are not permitted in PL records",
+    "name": "float_big.json",
+    "ok": false
+   },
+   "rust_on_written": {
+    "canon": "{\"case\":\"float_big\",\"v\":{\"$float\":\"1e+300\"}}",
+    "name": "float_big.written.json",
+    "ok": true
+   },
+   "parity": "MATCH"
+  },
+  {
+   "case": "float_nested",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":{\"a\":[1.5,{\"b\":0.0}]}}",
+   "py_new_ok": true,
+   "py_new_written_canon": "{\"case\":\"float_nested\",\"v\":{\"a\":[{\"$float\":\"1.5\"},{\"b\":{\"$float\":\"0.0\"}}]}}",
+   "rust_raw": {
+    "error": "canonical: floats are not permitted in PL records",
+    "name": "float_nested.json",
+    "ok": false
+   },
+   "rust_on_written": {
+    "canon": "{\"case\":\"float_nested\",\"v\":{\"a\":[{\"$float\":\"1.5\"},{\"b\":{\"$float\":\"0.0\"}}]}}",
+    "name": "float_nested.written.json",
+    "ok": true
+   },
+   "parity": "MATCH"
+  },
+  {
+   "case": "float_nan",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":NaN}",
+   "py_new_ok": true,
+   "py_new_written_canon": "{\"case\":\"float_nan\",\"v\":{\"$float\":\"nan\"}}",
+   "rust_raw": {
+    "ok": false,
+    "error": "no JSON fixture: NaN/Infinity not representable"
+   },
+   "rust_on_written": {
+    "canon": "{\"case\":\"float_nan\",\"v\":{\"$float\":\"nan\"}}",
+    "name": "float_nan.written.json",
+    "ok": true
+   },
+   "parity": "MATCH"
+  },
+  {
+   "case": "float_inf",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":Infinity}",
+   "py_new_ok": true,
+   "py_new_written_canon": "{\"case\":\"float_inf\",\"v\":{\"$float\":\"inf\"}}",
+   "rust_raw": {
+    "ok": false,
+    "error": "no JSON fixture: NaN/Infinity not representable"
+   },
+   "rust_on_written": {
+    "canon": "{\"case\":\"float_inf\",\"v\":{\"$float\":\"inf\"}}",
+    "name": "float_inf.written.json",
+    "ok": true
+   },
+   "parity": "MATCH"
+  },
+  {
+   "case": "int_i64max",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":9223372036854775807}",
+   "py_new_ok": true,
+   "py_new_written_canon": "{\"case\":\"int_i64max\",\"v\":9223372036854775807}",
+   "rust_raw": {
+    "canon": "{\"v\":9223372036854775807}",
+    "name": "int_i64max.json",
+    "ok": true
+   },
+   "rust_on_written": {
+    "canon": "{\"case\":\"int_i64max\",\"v\":9223372036854775807}",
+    "name": "int_i64max.written.json",
+    "ok": true
+   },
+   "parity": "MATCH"
+  },
+  {
+   "case": "int_i64min",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":-9223372036854775808}",
+   "py_new_ok": true,
+   "py_new_written_canon": "{\"case\":\"int_i64min\",\"v\":-9223372036854775808}",
+   "rust_raw": {
+    "canon": "{\"v\":-9223372036854775808}",
+    "name": "int_i64min.json",
+    "ok": true
+   },
+   "rust_on_written": {
+    "canon": "{\"case\":\"int_i64min\",\"v\":-9223372036854775808}",
+    "name": "int_i64min.written.json",
+    "ok": true
+   },
+   "parity": "MATCH"
+  },
+  {
+   "case": "int_2pow63",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":9223372036854775808}",
+   "py_new_ok": false,
+   "py_new_written_canon": "ValueError: integrity: integer out of i64 interop range (record.v): 9223372036854775808 — refusing to chain (PL-REQ-019/XIMPL-2)",
+   "rust_raw": {
+    "error": "canonical: integer outside i64 interop range",
+    "name": "int_2pow63.json",
+    "ok": false
+   },
+   "rust_on_written": {
+    "ok": false,
+    "error": "python refused to write"
+   },
+   "parity": "BOTH-REJECT"
+  },
+  {
+   "case": "int_u64max",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":18446744073709551615}",
+   "py_new_ok": false,
+   "py_new_written_canon": "ValueError: integrity: integer out of i64 interop range (record.v): 18446744073709551615 — refusing to chain (PL-REQ-019/XIMPL-2)",
+   "rust_raw": {
+    "error": "canonical: integer outside i64 interop range",
+    "name": "int_u64max.json",
+    "ok": false
+   },
+   "rust_on_written": {
+    "ok": false,
+    "error": "python refused to write"
+   },
+   "parity": "BOTH-REJECT"
+  },
+  {
+   "case": "int_big",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":1267650600228229401496703205376}",
+   "py_new_ok": false,
+   "py_new_written_canon": "ValueError: integrity: integer out of i64 interop range (record.v): 1267650600228229401496703205376 — refusing to chain (PL-REQ-019/XIMPL-2)",
+   "rust_raw": {
+    "error": "canonical: floats are not permitted in PL records",
+    "name": "int_big.json",
+    "ok": false
+   },
+   "rust_on_written": {
+    "ok": false,
+    "error": "python refused to write"
+   },
+   "parity": "BOTH-REJECT"
+  },
+  {
+   "case": "int_neg_big",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":-9223372036854775809}",
+   "py_new_ok": false,
+   "py_new_written_canon": "ValueError: integrity: integer out of i64 interop range (record.v): -9223372036854775809 — refusing to chain (PL-REQ-019/XIMPL-2)",
+   "rust_raw": {
+    "error": "canonical: floats are not permitted in PL records",
+    "name": "int_neg_big.json",
+    "ok": false
+   },
+   "rust_on_written": {
+    "ok": false,
+    "error": "python refused to write"
+   },
+   "parity": "BOTH-REJECT"
+  },
+  {
+   "case": "int_small",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":42}",
+   "py_new_ok": true,
+   "py_new_written_canon": "{\"case\":\"int_small\",\"v\":42}",
+   "rust_raw": {
+    "canon": "{\"v\":42}",
+    "name": "int_small.json",
+    "ok": true
+   },
+   "rust_on_written": {
+    "canon": "{\"case\":\"int_small\",\"v\":42}",
+    "name": "int_small.written.json",
+    "ok": true
+   },
+   "parity": "MATCH"
+  },
+  {
+   "case": "str_simple",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":\"hello\"}",
+   "py_new_ok": true,
+   "py_new_written_canon": "{\"case\":\"str_simple\",\"v\":\"hello\"}",
+   "rust_raw": {
+    "canon": "{\"v\":\"hello\"}",
+    "name": "str_simple.json",
+    "ok": true
+   },
+   "rust_on_written": {
+    "canon": "{\"case\":\"str_simple\",\"v\":\"hello\"}",
+    "name": "str_simple.written.json",
+    "ok": true
+   },
+   "parity": "MATCH"
+  },
+  {
+   "case": "mixed_float_bigint",
+   "py_old_canon_ok": true,
+   "py_old": "{\"v\":{\"f\":0.5,\"i\":9223372036854775808}}",
+   "py_new_ok": false,
+   "py_new_written_canon": "ValueError: integrity: integer out of i64 interop range (record.v.i): 9223372036854775808 — refusing to chain (PL-REQ-019/XIMPL-2)",
+   "rust_raw": {
+    "error": "canonical: floats are not permitted in PL records",
+    "name": "mixed_float_bigint.json",
+    "ok": false
+   },
+   "rust_on_written": {
+    "ok": false,
+    "error": "python refused to write"
+   },
+   "parity": "BOTH-REJECT"
+  }
+ ],
+ "dispositions": {
+  "float_*": "pre-fix Python wrote raw floats; post-fix encodes to {\"$float\": repr} at the atomic_append_jsonl boundary (LEDGER-FLOAT-1) — Rust accepts the encoded form; MATCH on written bytes.",
+  "float_nan/inf": "not JSON-representable raw; Python encodes via repr at the boundary ({\"$float\": \"nan\"/\"inf\"}) — the written line IS valid JSON and Rust verifies it; MATCH.",
+  "int_2pow63/int_u64max/int_big/int_neg_big": "pre-fix Python wrote them raw; post-fix atomic_append_jsonl raises ValueError fail-closed (PL-REQ-019/XIMPL-2 pin); Rust rejects — BOTH-REJECT.",
+  "int_i64max/int_i64min/int_small/str_simple": "in-contract values; both accept, byte-identical canon.",
+  "mixed_float_bigint": "float encodes, big int rejects — the int pin fires first (fail-closed)."
+ }
+}

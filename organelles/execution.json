@@ -1,0 +1,65 @@
+{
+  "device": {
+    "policy": "none"
+  },
+  "filesystem": {
+    "allowlist": [
+      "~/workspace/proof-ledger",
+      "/tmp"
+    ],
+    "note": "organelles/ is read by the host; the repo tree is the working set",
+    "readonly": [
+      "~/workspace/organelles"
+    ]
+  },
+  "generated": "organelle-migration wave 5",
+  "kill_semantics": {
+    "final_receipt": true,
+    "kill": "SIGTERM to child entrypoints, then exit; kill always emits a final receipt",
+    "ordering": [
+      "suspend",
+      "checkpoint",
+      "kill"
+    ],
+    "suspend": "adapter finishes in-flight op then responds; state is ephemeral unless the entrypoint checkpoints itself"
+  },
+  "network": {
+    "note": "local ledger only",
+    "policy": "none"
+  },
+  "platform": "linux-x86_64",
+  "process": {
+    "note": "adapter spawns repo entrypoints as subprocesses; no other process spawning",
+    "policy": "subprocess-only"
+  },
+  "repo": "proof-ledger",
+  "repo_head": "e951737f5e1f14d1ac4cc86c524575513ab18e44",
+  "resource_envelope": {
+    "cpu_cores": 2,
+    "io_mb": 512,
+    "mem_mb": 2048,
+    "note": "host enforces suspend-first on breach",
+    "wall_time_secs": 600
+  },
+  "sandbox": "none",
+  "secrets": {
+    "note": "capability names only in manifests; secret values never in env, logs, receipts, or manifests",
+    "policy": "vault-ref-only"
+  },
+  "tier": "B",
+  "units": {
+    "proof-ledger-parity": {
+      "codon": "pa",
+      "wall_time_secs": 600
+    },
+    "proof-ledger-pl-cli": {
+      "codon": "pc",
+      "note": "glue facet over the Tier-A pl binary (rs/); wrap is authority-gated via $PL_SIG_KEY",
+      "wall_time_secs": 120
+    },
+    "proof-ledger-projection": {
+      "codon": "pj",
+      "wall_time_secs": 300
+    }
+  }
+}

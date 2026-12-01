@@ -1,0 +1,32 @@
+{
+  "authority": {
+    "declared_valence": "candidate",
+    "granted_capabilities": [],
+    "mutation_class": "read_only",
+    "required_capability": null
+  },
+  "codon": "pa",
+  "contracts": [
+    {
+      "description": "Run the ximpl differential over fixtures/ximpl-vectors (exit 0 always; divergences reported)",
+      "input_schema": {
+        "properties": {},
+        "type": "object"
+      },
+      "mutation_class": "read_only",
+      "op": "diff"
+    }
+  ],
+  "description": "XIMPL cross-implementation parity diff (Rust pl::canon vs Python ports).",
+  "name": "proof-ledger-parity",
+  "receipt_policy": {
+    "algorithm": "sha256",
+    "chain": true,
+    "content_addressed": true
+  },
+  "schema_version": "1",
+  "transports": [
+    "unix_socket"
+  ],
+  "version": "1.0.0"
+}

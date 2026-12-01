@@ -1,0 +1,346 @@
+{
+ "rows": [
+  {
+   "fixture": "ascii-basic.json",
+   "rust": {
+    "canon": "{\"a\":{\"b\":3,\"y\":2},\"z\":1}",
+    "name": "ascii-basic.json",
+    "ok": true
+   },
+   "py_envelope": {
+    "ok": true,
+    "canon": "{\"a\":{\"b\":3,\"y\":2},\"z\":1}"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"a\":{\"b\":3,\"y\":2},\"z\":1}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": true
+  },
+  {
+   "fixture": "bool-null.json",
+   "rust": {
+    "canon": "{\"f\":false,\"nil\":null,\"t\":true}",
+    "name": "bool-null.json",
+    "ok": true
+   },
+   "py_envelope": {
+    "ok": true,
+    "canon": "{\"f\":false,\"nil\":null,\"t\":true}"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"f\":false,\"nil\":null,\"t\":true}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": true
+  },
+  {
+   "fixture": "control-chars.json",
+   "rust": {
+    "canon": "{\"c\":\"\\u0001\\u001f\",\"tab\":\"a\\tb\"}",
+    "name": "control-chars.json",
+    "ok": true
+   },
+   "py_envelope": {
+    "ok": true,
+    "canon": "{\"c\":\"\\u0001\\u001f\",\"tab\":\"a\\tb\"}"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"c\":\"\\u0001\\u001f\",\"tab\":\"a\\tb\"}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": true
+  },
+  {
+   "fixture": "float-neg-zero.json",
+   "rust": {
+    "error": "canonical: floats are not permitted in PL records",
+    "name": "float-neg-zero.json",
+    "ok": false
+   },
+   "py_envelope": {
+    "ok": false,
+    "error": "EnvelopeError: envelope: floats are not permitted (payload.n)"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"n\":-0.0}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": false
+  },
+  {
+   "fixture": "float-val.json",
+   "rust": {
+    "error": "canonical: floats are not permitted in PL records",
+    "name": "float-val.json",
+    "ok": false
+   },
+   "py_envelope": {
+    "ok": false,
+    "error": "EnvelopeError: envelope: floats are not permitted (payload.n)"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"n\":1.5}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": false
+  },
+  {
+   "fixture": "int-2p53.json",
+   "rust": {
+    "canon": "{\"n\":9007199254740992}",
+    "name": "int-2p53.json",
+    "ok": true
+   },
+   "py_envelope": {
+    "ok": true,
+    "canon": "{\"n\":9007199254740992}"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"n\":9007199254740992}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": true
+  },
+  {
+   "fixture": "int-2p53m1.json",
+   "rust": {
+    "canon": "{\"n\":9007199254740991}",
+    "name": "int-2p53m1.json",
+    "ok": true
+   },
+   "py_envelope": {
+    "ok": true,
+    "canon": "{\"n\":9007199254740991}"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"n\":9007199254740991}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": true
+  },
+  {
+   "fixture": "int-2p63.json",
+   "rust": {
+    "error": "canonical: integer outside i64 interop range",
+    "name": "int-2p63.json",
+    "ok": false
+   },
+   "py_envelope": {
+    "ok": false,
+    "error": "EnvelopeError: envelope: integer out of i64 interop range (payload.n): value has 64 bits"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"n\":9223372036854775808}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": false
+  },
+  {
+   "fixture": "int-huge.json",
+   "rust": {
+    "error": "canonical: floats are not permitted in PL records",
+    "name": "int-huge.json",
+    "ok": false
+   },
+   "py_envelope": {
+    "ok": false,
+    "error": "EnvelopeError: envelope: integer out of i64 interop range (payload.n): value has 97 bits"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"n\":123456789012345678901234567890}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": false
+  },
+  {
+   "fixture": "int-i64max.json",
+   "rust": {
+    "canon": "{\"n\":9223372036854775807}",
+    "name": "int-i64max.json",
+    "ok": true
+   },
+   "py_envelope": {
+    "ok": true,
+    "canon": "{\"n\":9223372036854775807}"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"n\":9223372036854775807}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": true
+  },
+  {
+   "fixture": "int-neg-below.json",
+   "rust": {
+    "error": "canonical: floats are not permitted in PL records",
+    "name": "int-neg-below.json",
+    "ok": false
+   },
+   "py_envelope": {
+    "ok": false,
+    "error": "EnvelopeError: envelope: integer out of i64 interop range (payload.n): value has 64 bits"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"n\":-9223372036854775809}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": false
+  },
+  {
+   "fixture": "int-neg-i64min.json",
+   "rust": {
+    "canon": "{\"n\":-9223372036854775808}",
+    "name": "int-neg-i64min.json",
+    "ok": true
+   },
+   "py_envelope": {
+    "ok": true,
+    "canon": "{\"n\":-9223372036854775808}"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"n\":-9223372036854775808}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": true
+  },
+  {
+   "fixture": "int-u64max-p1.json",
+   "rust": {
+    "error": "canonical: floats are not permitted in PL records",
+    "name": "int-u64max-p1.json",
+    "ok": false
+   },
+   "py_envelope": {
+    "ok": false,
+    "error": "EnvelopeError: envelope: integer out of i64 interop range (payload.n): value has 65 bits"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"n\":18446744073709551616}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": false
+  },
+  {
+   "fixture": "int-u64max.json",
+   "rust": {
+    "error": "canonical: integer outside i64 interop range",
+    "name": "int-u64max.json",
+    "ok": false
+   },
+   "py_envelope": {
+    "ok": false,
+    "error": "EnvelopeError: envelope: integer out of i64 interop range (payload.n): value has 64 bits"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"n\":18446744073709551615}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": false
+  },
+  {
+   "fixture": "key-order.json",
+   "rust": {
+    "canon": "{\"a\":2,\"m\":{\"a\":4,\"z\":3},\"z\":1}",
+    "name": "key-order.json",
+    "ok": true
+   },
+   "py_envelope": {
+    "ok": true,
+    "canon": "{\"a\":2,\"m\":{\"a\":4,\"z\":3},\"z\":1}"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"a\":2,\"m\":{\"a\":4,\"z\":3},\"z\":1}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": true
+  },
+  {
+   "fixture": "mixed.json",
+   "rust": {
+    "canon": "{\"arr\":[1,\"wörld\",{\"k\":\"v\"}],\"n\":42,\"s\":\"héllo\"}",
+    "name": "mixed.json",
+    "ok": true
+   },
+   "py_envelope": {
+    "ok": true,
+    "canon": "{\"arr\":[1,\"wörld\",{\"k\":\"v\"}],\"n\":42,\"s\":\"héllo\"}"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"arr\":[1,\"wörld\",{\"k\":\"v\"}],\"n\":42,\"s\":\"héllo\"}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": true
+  },
+  {
+   "fixture": "nonascii-cjk.json",
+   "rust": {
+    "canon": "{\"text\":\"日本語テスト\"}",
+    "name": "nonascii-cjk.json",
+    "ok": true
+   },
+   "py_envelope": {
+    "ok": true,
+    "canon": "{\"text\":\"日本語テスト\"}"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"text\":\"日本語テスト\"}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": true
+  },
+  {
+   "fixture": "nonascii-emoji.json",
+   "rust": {
+    "canon": "{\"icon\":\"🎃\"}",
+    "name": "nonascii-emoji.json",
+    "ok": true
+   },
+   "py_envelope": {
+    "ok": true,
+    "canon": "{\"icon\":\"🎃\"}"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"icon\":\"🎃\"}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": true
+  },
+  {
+   "fixture": "nonascii-latin.json",
+   "rust": {
+    "canon": "{\"city\":\"Zürich\",\"name\":\"café\"}",
+    "name": "nonascii-latin.json",
+    "ok": true
+   },
+   "py_envelope": {
+    "ok": true,
+    "canon": "{\"city\":\"Zürich\",\"name\":\"café\"}"
+   },
+   "py_chain": {
+    "ok": true,
+    "canon": "{\"city\":\"Zürich\",\"name\":\"café\"}"
+   },
+   "env_matches_rust": true,
+   "chain_matches_rust": true
+  }
+ ]
+}

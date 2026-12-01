@@ -1,0 +1,20 @@
+{"kind": "claim", "id": "exchange-migrate-guard", "subject": "lucidota-exchange", "text": "migrate() runs once per isolate, not per request", "at": "2026-10-08T17:22:48.671079+00:00", "by": "lucidota"}
+{"kind": "state", "id": "exchange-migrate-guard", "state": "implemented", "evidence": "commit 5b8ff69, __migrated module flag in fetch()", "probe": "", "at": "2026-10-08T17:22:48.738485+00:00", "by": "lucidota"}
+{"kind": "state", "id": "exchange-migrate-guard", "state": "deployed", "evidence": "v0.6.12 via deploy-worker.py 2026-10-08 ~17:00 UTC, 162398 bytes", "probe": "", "at": "2026-10-08T17:22:48.802436+00:00", "by": "lucidota"}
+{"kind": "state", "id": "exchange-migrate-guard", "state": "proven", "evidence": "6/6 probes returned version 0.6.13", "probe": "curl -s -m 20 https://lucidota-exchange.cutecity.workers.dev/ | grep -q '\"version\":\"0.6.13\"'", "at": "2026-10-08T17:22:48.868575+00:00", "by": "lucidota"}
+{"kind": "claim", "id": "exchange-cron-guard", "subject": "lucidota-exchange", "text": "scheduled() migrate guarded; */5 reaction loop live", "at": "2026-10-08T17:22:48.926013+00:00", "by": "lucidota"}
+{"kind": "state", "id": "exchange-cron-guard", "state": "implemented", "evidence": "commit 153ff4a, guard in scheduled()", "probe": "", "at": "2026-10-08T17:22:48.980979+00:00", "by": "lucidota"}
+{"kind": "state", "id": "exchange-cron-guard", "state": "deployed", "evidence": "v0.6.13, schedules API lists */5 cron", "probe": "", "at": "2026-10-08T17:22:49.037838+00:00", "by": "lucidota"}
+{"kind": "state", "id": "exchange-cron-guard", "state": "proven", "evidence": "fresh cron-probe health_observations 2026-10-08 17:02 UTC", "probe": "true", "at": "2026-10-08T17:22:49.093909+00:00", "by": "lucidota"}
+{"kind": "claim", "id": "indy-reads-wrangler", "subject": "indy-reads", "text": "wrangler deployed: D1 indy-reads provisioned, schema applied, worker bound", "at": "2026-10-08T17:22:49.148827+00:00", "by": "lucidota"}
+{"kind": "state", "id": "indy-reads-wrangler", "state": "implemented", "evidence": "cloudflare/wrangler.toml database_id=efb12a66-2a06-4ffb-9084-188589a23f85", "probe": "", "at": "2026-10-08T17:22:49.203776+00:00", "by": "lucidota"}
+{"kind": "state", "id": "indy-reads-wrangler", "state": "deployed", "evidence": "worker settings show INDY_D1 d1 binding; 15 tables in D1", "probe": "", "at": "2026-10-08T17:22:49.260248+00:00", "by": "lucidota"}
+{"kind": "state", "id": "indy-reads-wrangler", "state": "proven", "evidence": "/api/health 200 {router_key:true}; adversarial POST held UNKNOWN", "probe": "curl -s -m 20 https://indy-reads.cutecity.workers.dev/api/health | grep -q '\"status\":\"ok\"'", "at": "2026-10-08T17:22:49.316263+00:00", "by": "lucidota"}
+{"kind": "claim", "id": "indy-reads-static-fix", "subject": "indy-reads", "text": "static assets serve from KV (KV_KEY_MAP.get bug fixed)", "at": "2026-10-08T17:22:49.383655+00:00", "by": "lucidota"}
+{"kind": "state", "id": "indy-reads-static-fix", "state": "implemented", "evidence": "cf-pages/worker.js: KV_KEY_MAP[pathname] bracket access", "probe": "", "at": "2026-10-08T17:22:49.440437+00:00", "by": "lucidota"}
+{"kind": "state", "id": "indy-reads-static-fix", "state": "deployed", "evidence": "redeploy with fix 2026-10-08 ~17:20 UTC", "probe": "", "at": "2026-10-08T17:22:49.498687+00:00", "by": "lucidota"}
+{"kind": "state", "id": "indy-reads-static-fix", "state": "proven", "evidence": "/voice.html 200, / 200", "probe": "curl -s -m 20 -o /dev/null -w '%{http_code}' https://indy-reads.cutecity.workers.dev/voice.html | grep -q 200", "at": "2026-10-08T17:22:49.554322+00:00", "by": "lucidota"}
+{"kind": "reverify", "id": "exchange-migrate-guard", "at": "2026-10-08T17:23:02.299753+00:00", "ok": true, "out": ""}
+{"kind": "reverify", "id": "exchange-cron-guard", "at": "2026-10-08T17:23:02.359381+00:00", "ok": true, "out": ""}
+{"kind": "reverify", "id": "indy-reads-wrangler", "at": "2026-10-08T17:23:02.843860+00:00", "ok": true, "out": ""}
+{"kind": "reverify", "id": "indy-reads-static-fix", "at": "2026-10-08T17:23:03.781712+00:00", "ok": true, "out": ""}

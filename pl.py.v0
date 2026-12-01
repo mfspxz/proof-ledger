@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Proof ledger: machine-readable implemented/deployed/behaviorally-proven states.
+A claim is UNKNOWN until each state has evidence. No state is declared by a
+worker; each is established by a check. Usage:
+  pl.py claim --id X --subject S --text T
+  pl.py mark --id X --state implemented|deployed|proven --evidence E [--probe CMD]
+  pl.py status [--id X]   # trinary per state
+  pl.py verify --id X     # re-run the proven probe now
+Ledger: proof-ledger/ledger.jsonl (append-only).
+"""
+import json, os, sys, subprocess, datetime
+LEDGER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ledger.jsonl")
+STATES = ("implemented", "deployed", "proven")
+
+def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def read():
+    claims = {}
+    if os.path.exists(LEDGER):
+        for line in open(LEDGER):
+            line = line.strip()
+            if not line: continue
+            e = json.loads(line)
+            c = claims.setdefault(e["id"], {"id": e["id"], "subject": e.get("subject",""),
+                "text": e.get("text",""), "states": {s: None for s in STATES}})
+            if e["kind"] == "state":
+                c["states"][e["state"]] = {"at": e["at"], "evidence": e["evidence"],
+                    "probe": e.get("probe"), "by": e.get("by","lucidota")}
+    return claims
+def append(e):
+    with open(LEDGER, "a") as f: f.write(json.dumps(e) + "\n")
+
+def main():
+    a = sys.argv[1:]
+    if not a: sys.exit("usage: claim|mark|status|verify")
+    cmd = a[0]
+    kv = dict(x.split("=",1) for x in a[1:] if "=" in x)
+    if cmd == "claim":
+        append({"kind":"claim","id":kv["id"],"subject":kv.get("subject",""),
+                "text":kv.get("text",""),"at":now(),"by":"lucidota"})
+        print(f"claimed {kv['id']}")
+    elif cmd == "mark":
+        assert kv["state"] in STATES, f"state must be one of {STATES}"
+        append({"kind":"state","id":kv["id"],"state":kv["state"],
+                "evidence":kv.get("evidence",""),"probe":kv.get("probe",""),
+                "at":now(),"by":"lucidota"})
+        print(f"{kv['id']}: {kv['state']} <- {kv.get('evidence','')[:80]}")
+    elif cmd == "status":
+        claims = read()
+        ids = [kv["id"]] if "id" in kv else sorted(claims)
+        for i in ids:
+            c = claims.get(i)
+            if not c: print(f"{i}: UNKNOWN (no record)"); continue
+            marks = " ".join(f"{s}={'Y' if c['states'][s] else '.'}" for s in STATES)
+            print(f"{i}: {marks} :: {c['text'][:70]}")
+    elif cmd == "verify":
+        claims = read()
+        c = claims.get(kv["id"])
+        if not c or not c["states"]["proven"]:
+            sys.exit(f"{kv['id']}: no proven probe recorded")
+        probe = c["states"]["proven"]["probe"]
+        if not probe: sys.exit(f"{kv['id']}: proven state has no probe command")
+        r = subprocess.run(probe, shell=True, capture_output=True, text=True, timeout=60)
+        ok = r.returncode == 0
+        append({"kind":"reverify","id":kv["id"],"at":now(),"ok":ok,
+                "out":(r.stdout+r.stderr)[:300]})
+        print(f"{kv['id']}: reverify {'PASS' if ok else 'FAIL'}")
+        if not ok: print((r.stdout+r.stderr)[:500])
+    else: sys.exit("unknown cmd")
+
+if __name__ == "__main__": main()

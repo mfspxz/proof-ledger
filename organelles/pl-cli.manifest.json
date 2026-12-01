@@ -1,0 +1,77 @@
+{
+  "authority": {
+    "declared_valence": "candidate",
+    "granted_capabilities": [
+      "proof-ledger.pl-cli.wrap"
+    ],
+    "mutation_class": "write",
+    "required_capability": null
+  },
+  "codon": "pc",
+  "contracts": [
+    {
+      "description": "Mint a lucidota-receipt/1 envelope (authority-signed via $PL_SIG_KEY)",
+      "input_schema": {
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "claim_id": {
+            "type": "string"
+          },
+          "payload": {
+            "type": "string"
+          },
+          "prev": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "mutation_class": "write",
+      "op": "wrap",
+      "required_capability": "proof-ledger.pl-cli.wrap"
+    },
+    {
+      "description": "Verify one envelope file (sig + integrity)",
+      "input_schema": {
+        "properties": {
+          "file": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "mutation_class": "read_only",
+      "op": "verify"
+    },
+    {
+      "description": "Verify a JSONL chain of envelopes (linkage + sigs)",
+      "input_schema": {
+        "properties": {
+          "file": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "mutation_class": "read_only",
+      "op": "verify_chain"
+    }
+  ],
+  "description": "pl binary (Rust Tier-A substrate) envelope CLI: wrap/verify/verify_chain. Glue facet; computation is Rust.",
+  "name": "proof-ledger-pl-cli",
+  "receipt_policy": {
+    "algorithm": "sha256",
+    "chain": true,
+    "content_addressed": true
+  },
+  "schema_version": "1",
+  "transports": [
+    "unix_socket"
+  ],
+  "version": "1.0.0"
+}

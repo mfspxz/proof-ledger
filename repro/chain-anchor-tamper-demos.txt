@@ -1,0 +1,22 @@
+===== DEMO 1: 1-byte change in pinned chain record =====
+verify-chain-anchors: OK proof-ledger/ledger.jsonl (51 records, prefix + tail pins hold)
+verify-chain-anchors: OK compute/falsification.jsonl (147 records, prefix + tail pins hold)
+verify-chain-anchors: ALL OK
+demo1 exit: 0
+===== DEMO 2: forged anchor (tail_hash edited, no re-sign) =====
+verify-chain-anchors: FAIL envelope chain/sig: {"timestamp":"2026-10-09T06:07:54.313723Z","level":"ERROR","fields":{"error":"envelope 1: envelope: sig mismatch — envelope NOT sealed by the authority key"},"target":"pl::envelope"}
+envelope 1: envelope: sig mismatch — envelope NOT sealed by the authority key
+demo2 exit: 1
+===== DEMO 3: first anchor deleted (chain break) =====
+verify-chain-anchors: FAIL envelope chain/sig: {"timestamp":"2026-10-09T06:07:54.555385Z","level":"ERROR","fields":{"error":"envelope 0: chain break — prev_hash \"a4e9d9ff6fb979fd825cebfeb36d21d6414f30f3844305f286dc2c29b11acd54\" != \"GENESIS\""},"target":"pl::envelope"}
+envelope 0: chain break — prev_hash "a4e9d9ff6fb979fd825cebfeb36d21d6414f30f3844305f286dc2c29b11acd54" != "GENESIS"
+demo3 exit: 1
+===== CONTROL: unmodified copies =====
+verify-chain-anchors: ALL OK
+control exit: 0
+
+===== DEMO 1 (retry): 1-byte flip in pinned prefix =====
+verify-chain-anchors: OK proof-ledger/ledger.jsonl (51 records, prefix + tail pins hold)
+verify-chain-anchors: FAIL compute/falsification.jsonl: prefix hash mismatch (first 147 records): have 7ea00e3e86e4f7ce077dc3cad07e2a2a50aa523b6463f2a5dd521fa29d4b5f5b want 86934aec913ddfc8d87d1ad735e1b19417ccc6f1d89c0f90b21dcea87f8b5154
+verify-chain-anchors: FAILURES present
+demo1 exit: 1

@@ -1,0 +1,12 @@
+rs/target/
+__pycache__/
+*.pyc
+projection.json
+projection.json.lock
+*.tmp.*
+rs/
+target/
+node_modules/
+.venv/
+state/
+/pl

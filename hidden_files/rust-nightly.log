@@ -1,0 +1,123 @@
+=== rust-nightly 2026-10-09T00:18:43Z ===
+    Finished `release` profile [optimized] target(s) in 23.70s
+pl: rebuilt
+KNOWN-PENDING [u64 beyond i64]: [DIVERGE] u64 beyond i64
+KNOWN-PENDING [u64 beyond i64]: [hash][DIVERGE] u64 beyond i64: hash canon=OK 45d283a238145cffa6bde10f97df6637ffb87f46502231e96635049969468a0f | pl=ERR canonical: integer outside i64 interop range
+cjson-pin PASS: canon==pl on 32 strict cases (+2 known-pending XIMPL-2); python==pl byte-identical on 18 parity vectors
+test result: ok. 144 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+indy-reads: rust=11275 js=3268 py=716 rust_pct=73%
+exchange: rust=0 js=2562 py=5229 rust_pct=0%
+proof-ledger: rust=4440 js=0 py=829 rust_pct=84%
+--- drift (non-Rust touched <24h):
+indy-reads/web/voice.js
+indy-reads/web/prosody.js
+indy-reads/web/governor-wasm-loader.js
+indy-reads/vercel-loop.py
+indy-reads/api/turn.js
+indy-reads/api/health.js
+indy-reads/api/receipts.js
+indy-reads/api/mcp.js
+indy-reads/prosody-test.js
+indy-reads/kokoro-lane/server.py
+indy-reads/cf-pages/functions/api/turn.js
+indy-reads/cf-pages/functions/api/mcp.js
+indy-reads/cf-pages/functions/api/health.js
+indy-reads/cf-pages/functions/api/tts.js
+indy-reads/cf-pages/functions/api/receipts.js
+indy-reads/cf-pages/kv-upload.py
+indy-reads/cf-pages/assemble-worker.py
+indy-reads/cf-pages/worker.js
+indy-reads/cf-pages/deploy.py
+indy-reads/tools/secret-scrub.py
+=== done ===
+=== rust-nightly 2026-10-09T04:55:35Z ===
+    Finished `release` profile [optimized] target(s) in 1m 25s
+pl: rebuilt
+=== TOTAL: 33 agree, 0 diverge ===
+cjson-pin PASS: canon==pl on 33 strict cases (+0 known-pending XIMPL-2); python==pl byte-identical on 18 parity vectors
+test result: ok. 168 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.47s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+indy-reads: rust=12775 js=3010 py=769 rust_pct=77%
+exchange: rust=0 js=3007 py=5229 rust_pct=0%
+proof-ledger: rust=7157 js=0 py=1202 rust_pct=85%
+--- drift (non-Rust touched <24h):
+indy-reads/web/voice.js
+indy-reads/web/governor-wasm-loader.js
+indy-reads/web/shadow-input-builder.js
+indy-reads/vercel-loop.py
+indy-reads/api/turn.js
+indy-reads/api/receipts.js
+indy-reads/api/mcp.js
+indy-reads/cf-pages/functions/api/mcp.js
+indy-reads/cf-pages/functions/api/health.js
+indy-reads/cf-pages/functions/api/tts.js
+indy-reads/cf-pages/functions/api/receipts.js
+indy-reads/cf-pages/kv-upload.py
+indy-reads/cf-pages/assemble-worker.py
+indy-reads/cf-pages/worker.js
+indy-reads/cf-pages/deploy.py
+indy-reads/tools/secret-scrub.py
+exchange/worker.js
+exchange/envelope.js
+proof-ledger/rs/ci/cjson-pin.py
+proof-ledger/probes/cron_firing.py
+=== done ===
+=== rust-nightly 2026-10-10T04:55:26Z ===
+    Finished `release` profile [optimized] target(s) in 2.14s
+pl: rebuilt
+=== TOTAL: 33 agree, 0 diverge ===
+cjson-pin PASS: canon==pl on 33 strict cases (+0 known-pending XIMPL-2); python==pl byte-identical on 18 parity vectors
+test result: ok. 168 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+indy-reads: rust=13109 js=3133 py=1034 rust_pct=75%
+exchange: rust=0 js=6044 py=5229 rust_pct=0%
+proof-ledger: rust=7529 js=0 py=1305 rust_pct=85%
+--- drift (non-Rust touched <24h):
+indy-reads/web/app.js
+indy-reads/web/live.js
+indy-reads/web/voice.js
+indy-reads/vercel-loop.py
+indy-reads/api/turn.js
+indy-reads/api/health.js
+indy-reads/api/receipts.js
+indy-reads/api/mcp.js
+indy-reads/api/tts.js
+indy-reads/api/_auth.js
+indy-reads/deploy-fixed.py
+indy-reads/deploy-upload.py
+exchange/worker.js
+exchange/.build/exchange.bundle.js
+proof-ledger/projection.py
+proof-ledger/projection_tests.py
+=== done ===
+=== rust-nightly 2026-10-11T04:55:41Z ===
+    Finished `release` profile [optimized] target(s) in 3m 01s
+pl: rebuilt
+=== rust-nightly 2026-10-11T05:00:53Z ===
+    Finished `release` profile [optimized] target(s) in 4.45s
+pl: rebuilt
+=== TOTAL: 33 agree, 0 diverge ===
+cjson-pin PASS: canon==pl on 33 strict cases (+0 known-pending XIMPL-2); python==pl byte-identical on 18 parity vectors
+test result: ok. 191 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.34s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+indy-reads: rust=13798 js=3136 py=1034 rust_pct=76%
+exchange: rust=0 js=6197 py=5508 rust_pct=0%
+proof-ledger: rust=8647 js=1 py=1601 rust_pct=84%
+--- drift (non-Rust touched <24h):
+indy-reads/api/_auth.js
+exchange/worker.js
+exchange/organelles/adapter.py
+exchange/organelles/test_organelles.py
+proof-ledger/projection.py
+proof-ledger/organelles/adapter.py
+proof-ledger/organelles/test_organelles.py
+=== done ===
